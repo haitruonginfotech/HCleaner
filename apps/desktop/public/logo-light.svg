@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="86 86 920 920" width="920" height="920" role="img" aria-label="HCleaner" shape-rendering="geometricPrecision">
+<title>HCleaner</title>
+<style>
+.all{animation:breathe 4s ease-in-out infinite;transform-origin:500px 830px}
+.eyeL{animation:blink 6s infinite;transform-origin:385px 420px}
+.eyeR{animation:blink 6s infinite;transform-origin:591px 420px}
+@keyframes blink{0%,36%,40%,70%,72%,100%{transform:scaleY(1)}38%{transform:scaleY(.06)}71%{transform:scaleY(.06)}}
+.look{animation:look 7s ease-in-out infinite}
+@keyframes look{0%,6%{transform:translate(0,0)}12%,20%{transform:translate(-17px,3px)}26%,32%{transform:translate(-9px,-14px)}38%,44%{transform:translate(0,0)}50%,56%{transform:translate(17px,3px)}62%,68%{transform:translate(9px,-14px)}74%,80%{transform:translate(0,14px)}88%,100%{transform:translate(0,0)}}
+.wL1{transform-origin:402px 525px;animation:tw 3.2s ease-in-out infinite}
+.wL2{transform-origin:402px 545px;animation:tw 3.2s ease-in-out .03s infinite}
+.wR1{transform-origin:572px 525px;animation:tw 3.2s ease-in-out .015s infinite}
+.wR2{transform-origin:572px 545px;animation:tw 3.2s ease-in-out .045s infinite}
+@keyframes tw{0%,34%,100%{transform:rotate(0)}37%{transform:rotate(-4deg)}40%{transform:rotate(3deg)}43%{transform:rotate(-4deg)}46%{transform:rotate(3deg)}49%{transform:rotate(-2deg)}52%{transform:rotate(0)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.018)}}
+.tail{transform-origin:800px 715px;animation:wag 3.6s ease-in-out infinite}
+@keyframes wag{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-12deg)}66%{transform:rotate(7deg)}72%{transform:rotate(-9deg)}78%{transform:rotate(3deg)}84%{transform:rotate(0)}}
+.nose{transform-origin:488px 505px;animation:sniff 5s ease-in-out infinite}
+@keyframes sniff{0%,34%,100%{transform:scale(1,1)}36%{transform:scale(1.22,.78)}39%{transform:scale(.95,1.08)}42%{transform:scale(1.22,.78)}45%{transform:scale(.95,1.08)}48%{transform:scale(1.22,.78)}52%{transform:scale(1,1)}}
+.bL{transform-origin:385px 362px;animation:browL 8s ease-in-out infinite}
+.bR{transform-origin:591px 362px;animation:browR 8s ease-in-out infinite}
+@keyframes browL{0%,12%,38%,100%{transform:translateY(0) rotate(0)}18%,32%{transform:translateY(-10px) rotate(-3deg)}58%,74%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes browR{0%,12%,38%,100%{transform:translateY(0) rotate(0)}18%,32%{transform:translateY(-10px) rotate(3deg)}58%,74%{transform:translateY(-8px) rotate(3deg)}}
+.tongue{transform-origin:487px 537px;animation:tongue 6s ease-in-out infinite}
+@keyframes tongue{0%,55%,100%{transform:scaleY(1)}62%{transform:scaleY(1.35)}70%{transform:scaleY(1)}}
+.broom{transform-origin:698px 610px;animation:sweep 2.4s ease-in-out infinite}
+@keyframes sweep{0%,45%,100%{transform:rotate(0)}22%,70%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}
+</style>
+<defs>
+ <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3335"/><stop offset="1" stop-color="#131819"/></linearGradient>
+ <linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3335"/><stop offset="1" stop-color="#151A1B"/></linearGradient>
+ <clipPath id="bc"><path id="bp" d="M170 560C160 330 280 150 500 150c220 0 350 180 342 410-2 140-42 230-142 255-80 15-320 15-400-5-100-20-125-110-130-250z"/></clipPath>
+ <path id="sc" d="M0-37C26-37 45-22 45 2 45 28 24 38 0 38-24 38-45 28-45 2-45-22-26-37 0-37z"/>
+</defs>
+
+<g class="all">
+ <g class="tail" stroke="#101619" stroke-width="16" stroke-linejoin="round" fill="url(#gf)">
+  <path d="M700 690L790 696C826 646 878 610 918 638C938 656 912 692 872 714C850 726 820 732 790 732L700 736z"/>
+  <path d="M700 712L790 712C846 698 922 704 934 742C938 774 892 790 840 780C816 776 800 770 790 766L700 768z"/>
+ </g>
+ <path d="M206 728L160 790C154 806 176 816 212 812 252 808 292 800 302 790z" fill="url(#gf)" stroke="#101619" stroke-width="16" stroke-linejoin="round"/>
+
+ <use href="#bp" fill="url(#gb)"/>
+ <g clip-path="url(#bc)">
+  <path d="M230 748C236 630 340 487 470 487c120 0 200 100 220 213 4 60-44 112-190 112-120 0-250-22-270-64z" fill="#fff"/>
+  <path d="M250 758C330 794 470 804 600 790" fill="none" stroke="#E9EEF0" stroke-width="12" stroke-linecap="round"/>
+ </g>
+ <use href="#bp" fill="none" stroke="#101619" stroke-width="18" stroke-linejoin="round"/>
+
+ <g fill="none" stroke="#D6F055" stroke-width="5.5" stroke-linecap="round">
+  <path class="wL1" d="M258 503L402 525"/><path class="wL2" d="M258 562L402 545"/>
+  <path class="wR1" d="M718 503L572 525"/><path class="wR2" d="M718 562L572 545"/>
+ </g>
+
+ <path class="nose" d="M458 495C464 486 512 486 518 495C520 507 504 517 488 517C472 517 456 507 458 495z" fill="#14191A"/>
+
+ <path class="tongue" d="M475 537Q487 563 499 537z" fill="#FF8FA3"/>
+ <path class="mouth" d="M450 526Q462 548 487 536Q512 548 526 526" fill="none" stroke="#14191A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+ <g class="eyeL"><use href="#sc" transform="translate(385 420)" fill="#fff"/><g class="look"><circle cx="385" cy="424" r="17" fill="#14191A"/></g></g>
+ <g class="eyeR"><use href="#sc" transform="translate(591 420)" fill="#fff"/><g class="look"><circle cx="591" cy="424" r="17" fill="#14191A"/></g></g>
+
+ <g class="brow" fill="none" stroke="#D6F055" stroke-width="9" stroke-linecap="round">
+  <path class="bL" d="M345 372Q375 347 425 353"/>
+  <path class="bR" d="M631 372Q601 347 551 353"/>
+ </g>
+
+<g fill="#009fd8">
+<path d="M219 846Q69 965 521 970Q156 920 219 846M283 827Q182 893 379 925Q244 875 283 827"/>
+<path d="M766 818Q774 860 806 863Q772 870 766 910Q758 870 726 863Q760 857 766 818"/>
+</g>
+<g class="broom" stroke="#101619" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<path d="M575 797L875 326" stroke="#101619" stroke-width="48"/>
+<path d="M575 797L875 326" stroke="#099eff" stroke-width="27"/>
+<path fill="#ffcd18" d="M527 745Q452 848 287 894C361 958 542 973 664 923L637 777Z"/>
+<path fill="#101619" stroke="none" d="M333 916Q443 869 518 787Q457 872 351 925ZM417 940Q501 882 551 792Q513 880 437 946ZM500 949Q557 875 578 802Q572 867 518 950ZM576 947Q602 880 606 814Q613 886 593 944ZM629 937Q637 902 630 847Q647 902 642 934Z"/>
+<path fill="#ffce1a" d="M522 750Q535 701 576 716L622 731Q656 744 638 788Z"/>
+</g>
+<path d="M791 584C736 589 715 537 678 568Q628 611 677 648Q733 694 787 669" fill="url(#gf)" stroke="#101619" stroke-width="15" stroke-linecap="round"/>
+</g>
+</svg>

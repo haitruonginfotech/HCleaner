@@ -1,0 +1,18 @@
+[package]
+name = "hcleaner-cleaner"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Immutable cleanup plans and the Recycle Bin executor."
+
+[dependencies]
+hcleaner-core = { workspace = true }
+hcleaner-platform = { workspace = true }
+hcleaner-safety = { workspace = true }
+blake3 = { workspace = true }
+trash = { workspace = true }
+
+[dev-dependencies]
+hcleaner-rules = { workspace = true }
+hcleaner-scanner = { workspace = true }
+tempfile = { workspace = true }

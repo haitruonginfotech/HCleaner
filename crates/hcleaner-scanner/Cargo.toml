@@ -1,0 +1,17 @@
+[package]
+name = "hcleaner-scanner"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Read-only, cancellable, rule-driven scanner."
+
+[dependencies]
+hcleaner-core = { workspace = true }
+hcleaner-platform = { workspace = true }
+hcleaner-rules = { workspace = true }
+hcleaner-safety = { workspace = true }
+rayon = { workspace = true }
+blake3 = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

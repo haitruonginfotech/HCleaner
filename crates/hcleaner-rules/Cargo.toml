@@ -1,0 +1,17 @@
+[package]
+name = "hcleaner-rules"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Declarative cleanup rules and the built-in Windows rule set."
+
+[dependencies]
+hcleaner-core = { workspace = true }
+hcleaner-platform = { workspace = true }
+hcleaner-safety = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

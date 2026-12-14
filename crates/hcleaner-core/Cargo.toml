@@ -1,0 +1,12 @@
+[package]
+name = "hcleaner-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Shared domain types for HCleaner (risk levels, scan items, cancellation)."
+
+[dependencies]
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

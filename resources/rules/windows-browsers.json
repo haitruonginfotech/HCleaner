@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "win.edge_cache",
+      "name": "Microsoft Edge cache",
+      "category": "browser_cache",
+      "application": "Microsoft Edge",
+      "description": "Cached web pages, scripts and shaders that Microsoft Edge keeps for every profile. They are downloaded or rebuilt when needed. Passwords, cookies, history and bookmarks are not touched. Close Microsoft Edge first.",
+      "os": [
+        "windows"
+      ],
+      "detect_any": [
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data"
+      ],
+      "roots": [
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache"
+      ],
+      "include_names": [],
+      "exclude_names": [],
+      "blocked_by_processes": [
+        "msedge.exe"
+      ],
+      "min_age_days": 0,
+      "risk": "SAFE",
+      "default_selected": true,
+      "regenerates": true,
+      "consequence": "browser_cache",
+      "strategy": "child_entries"
+    },
+    {
+      "id": "win.chrome_cache",
+      "name": "Google Chrome cache",
+      "category": "browser_cache",
+      "application": "Google Chrome",
+      "description": "Cached web pages, scripts and shaders that Google Chrome keeps for every profile. They are downloaded or rebuilt when needed. Passwords, cookies, history and bookmarks are not touched. Close Google Chrome first.",
+      "os": [
+        "windows"
+      ],
+      "detect_any": [
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data"
+      ],
+      "roots": [
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache"
+      ],
+      "include_names": [],
+      "exclude_names": [],
+      "blocked_by_processes": [
+        "chrome.exe"
+      ],
+      "min_age_days": 0,
+      "risk": "SAFE",
+      "default_selected": true,
+      "regenerates": true,
+      "consequence": "browser_cache",
+      "strategy": "child_entries"
+    },
+    {
+      "id": "win.brave_cache",
+      "name": "Brave cache",
+      "category": "browser_cache",
+      "application": "Brave",
+      "description": "Cached web pages, scripts and shaders that Brave keeps for every profile. They are downloaded or rebuilt when needed. Passwords, cookies, history and bookmarks are not touched. Close Brave first.",
+      "os": [
+        "windows"
+      ],
+      "detect_any": [
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data"
+      ],
+      "roots": [
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache"
+      ],
+      "include_names": [],
+      "exclude_names": [],
+      "blocked_by_processes": [
+        "brave.exe"
+      ],
+      "min_age_days": 0,
+      "risk": "SAFE",
+      "default_selected": true,
+      "regenerates": true,
+      "consequence": "browser_cache",
+      "strategy": "child_entries"
+    },
+    {
+      "id": "win.firefox_cache",
+      "name": "Mozilla Firefox cache",
+      "category": "browser_cache",
+      "application": "Mozilla Firefox",
+      "description": "Cached web content that Firefox keeps for every profile. It is downloaded again when needed. Passwords, cookies, history and bookmarks are not touched. Close Firefox first.",
+      "os": [
+        "windows"
+      ],
+      "detect_any": [
+        "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles"
+      ],
+      "roots": [
+        "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2"
+      ],
+      "include_names": [],
+      "exclude_names": [],
+      "blocked_by_processes": [
+        "firefox.exe"
+      ],
+      "min_age_days": 0,
+      "risk": "SAFE",
+      "default_selected": true,
+      "regenerates": true,
+      "consequence": "browser_cache",
+      "strategy": "child_entries"
+    }
+  ]
+}

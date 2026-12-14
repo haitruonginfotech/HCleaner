@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Change colors here only; components use the semantic names.
+   Contrast ratios (WCAG AA >= 4.5 for text) were computed for every text/background pair.
+   Deviations from the brief are noted next to the token. */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eaf1ff;
+  --primary-fg: #ffffff;
+  --accent: #0e7490; /* brief: #0891B2 (3.7:1 on white); darkened for text use */
+
+  --bg: #f3f6fb;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafc; /* surface-elevated */
+  --hover: #eef2f8;
+
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --muted: #5b6b80; /* brief: #64748B (4.4:1 on the page background) */
+
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #c81e1e; /* brief: #DC2626 (4.46:1 on the page background) */
+
+  --ring: #2563eb;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 14px rgb(15 23 42 / 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --primary: #5593f8; /* brief: #3B82F6 (4.5:1 on cards, 3.8 on soft); lightened for text use */
+  --primary-hover: #7aabfa;
+  --primary-soft: #172b4d;
+  --primary-fg: #07122b;
+  --accent: #22d3ee;
+
+  --bg: #0b1120;
+  --sidebar: #101827;
+  --surface: #151f32;
+  --surface-2: #1c2940;
+  --hover: #223250;
+
+  --border: #29364b;
+  --border-strong: #3a4b65;
+
+  --text: #f1f5f9;
+  --text-secondary: #a8b6cb;
+  --muted: #94a3b8;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+
+  --ring: #7aabfa;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 6px 18px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hover: var(--hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --shadow-card: var(--shadow-sm);
+  --shadow-pop: var(--shadow-md);
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+  --radius-card: 0.75rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-path {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}

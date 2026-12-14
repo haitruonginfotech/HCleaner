@@ -1,0 +1,30 @@
+# Internal AI workspace (never published)
+/AI/
+graphify-out/
+
+# Rust
+/target/
+**/target/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Tauri generated
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/resources/*.exe
+
+# Secrets / signing keys / local data
+*.key
+*.pem
+.env
+.env.*
+*.sqlite
+*.sqlite-journal
+*.corrupt-*
+.DS_Store
+Thumbs.db
+
+# Local build override (no signing key needed)
+apps/desktop/src-tauri/tauri.local.conf.json

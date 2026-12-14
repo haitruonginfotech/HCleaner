@@ -1,0 +1,17 @@
+[package]
+name = "hcleaner-platform"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Operating-system adapters: environment folders, file attributes, system information."
+
+[dependencies]
+serde = { workspace = true }
+sysinfo = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+winreg = "=0.52.0"
+
+[dev-dependencies]
+tempfile = { workspace = true }

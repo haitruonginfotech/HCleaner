@@ -1,0 +1,21 @@
+[package]
+name = "hcleaner-service"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Application service shared by the desktop app and the CLI."
+
+[dependencies]
+hcleaner-core = { workspace = true }
+hcleaner-platform = { workspace = true }
+hcleaner-safety = { workspace = true }
+hcleaner-rules = { workspace = true }
+hcleaner-scanner = { workspace = true }
+hcleaner-cleaner = { workspace = true }
+hcleaner-database = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
