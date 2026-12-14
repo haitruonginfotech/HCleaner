@@ -1,39 +1,89 @@
-# HCleaner
+<p align="center">
+  <img src="docs/assets/hcleaner-banner.svg" alt="HCleaner — Disk cleanup for Windows 11. See what takes up space. Choose what goes." width="920" />
+</p>
 
-**Dọn ổ đĩa trên Windows 11 và biết rõ từng tệp trước khi dọn.**
+<p align="center">
+  <img src="docs/assets/hcleaner-badges.svg" alt="Planning stage. Target Windows 11. Planned stack Rust and Tauri. Local first." width="470" />
+</p>
 
-HCleaner là dự án của Hai Truong IT dành cho người dùng Windows và lập trình viên. Mục tiêu là giúp bạn tìm thư mục chiếm nhiều dung lượng, hiểu vì sao một tệp được đề xuất dọn và chọn những gì cần giữ lại.
+<p align="center">
+  <a href="#overview">Overview</a> •
+  <a href="#features">Features</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#roadmap">Roadmap</a> •
+  <a href="https://github.com/haitruonginfotech/HCleaner/releases">Releases</a> •
+  <a href="https://github.com/haitruonginfotech/HCleaner/issues">Issues</a>
+</p>
 
-> **Đang lên kế hoạch** · Chưa có bản cài đặt. Mã theme Shopify hiện có trong kho không phải mã nguồn ứng dụng HCleaner.
+---
 
-## Bản đầu tiên dự kiến hoạt động thế nào?
+## Overview
 
-1. **Quét** thư mục tạm của tài khoản Windows hiện tại ở chế độ chỉ đọc.
-2. **Xem trước** đường dẫn, dung lượng, ngày sửa đổi và lý do đề xuất từng tệp.
-3. **Loại trừ** tệp hoặc thư mục cần giữ, rồi xác nhận danh sách đã chọn.
-4. **Chuyển vào Thùng rác** sau khi kiểm tra lại từng tệp. Bỏ qua tệp đã thay đổi, bị khóa hoặc không thể chuyển vào Thùng rác.
-5. **Xem kết quả** với dung lượng đã chuyển vào Thùng rác và dung lượng trống thực tế được báo riêng.
+**HCleaner** is a planned Windows 11 desktop utility for finding temporary files, browser caches and build artifacts across local projects.
 
-## Dọn theo từng dự án
+> **See what takes up space. Choose what goes.**
 
-Một thư mục `target` của Rust có thể chiếm nhiều GB. Trước khi dọn, bạn cần biết nó thuộc dự án nào và lần biên dịch tiếp theo sẽ phải tạo lại những gì.
+**Project status — Planning.** No installer is available yet. The existing Shopify theme files in this repository are unrelated to the desktop application.
 
-HCleaner dự kiến nhận diện dự án qua các tệp như `Cargo.toml` và `package.json`, sau đó hiển thị dung lượng của `target`, `node_modules` hoặc `.next` theo từng dự án. Người dùng sẽ tự chọn từng mục. Tên thư mục riêng lẻ không đủ để kết luận rằng có thể xóa.
+## Why HCleaner?
 
-## Lộ trình dự kiến
+A Rust build directory can take up gigabytes. Before clearing it, you might want to know which project owns it and what the next build will need to recreate.
 
-| Giai đoạn | Phạm vi |
+| Question | What HCleaner will show |
 | --- | --- |
-| Dọn tệp tạm | Quét, xem trước, loại trừ, chuyển vào Thùng rác và lưu lịch sử cục bộ |
-| Trình duyệt và lập trình | Phân biệt bộ nhớ đệm với dữ liệu đăng nhập, thống kê thư mục build và thư viện theo dự án |
-| Phân tích ổ đĩa | Bản đồ dung lượng, tệp lớn, tệp trùng và mô hình AI lưu trên máy |
+| Which project owns this folder? | The project root and the manifest used to identify it |
+| What happens if I remove it? | Why it was flagged and what may need rebuilding or downloading |
+| Can I keep it out of future scans? | File and folder exclusions saved locally |
+| How much space did I recover? | Measured free space changes separately from bytes moved to the Recycle Bin |
 
-## Thiết kế kỹ thuật
+## Features
 
-- **Rust** đảm nhiệm quét, kiểm tra đường dẫn và xử lý tệp.
-- **Tauri 2, React và TypeScript** là bộ công nghệ dự kiến cho giao diện tiếng Việt và tiếng Anh.
-- **SQLite** lưu cấu hình, danh sách loại trừ và lịch sử trên máy. Thiết kế ưu tiên hoạt động ngoại tuyến.
+| Area | Planned behavior |
+| --- | --- |
+| Quick Clean | Scan user temp files without modifying them. Review paths, sizes and timestamps before confirming. |
+| Browser Cleaner | Separate cached files from cookies, passwords and active sessions. |
+| Developer Cleaner | Group Rust `target`, Node.js `node_modules` and Next.js `.next` by verified project. Require manual selection. |
+| Disk Analyzer | Explore large folders in a treemap and compare duplicate files by content. |
+| Cleanup History | Record completed, skipped and failed items locally. |
 
-## Góp ý
+## Architecture
 
-Bạn muốn HCleaner nhận diện loại bộ nhớ đệm nào? [Mở một issue](https://github.com/haitruonginfotech/HCleaner/issues) kèm tên ứng dụng và ví dụ đường dẫn đã ẩn thông tin cá nhân.
+The proposed desktop app uses React and TypeScript for the interface. Rust owns the scan results and validates each cleanup request.
+
+```mermaid
+flowchart TD
+    UI["Desktop UI"] -->|Scan| Scanner["Rust scanner"]
+    Scanner --> Preview["Review files and exclusions"]
+    Preview -->|Confirmed item IDs| Guard["Validate identity and path"]
+    Guard -->|Unchanged and allowed| Bin["Windows Recycle Bin"]
+    Guard -->|Changed or protected| Skip["Skip and explain"]
+    Bin --> History["Local SQLite history"]
+    Skip --> History
+```
+
+If Windows cannot recycle a file, the first release will skip it. Permanent deletion is out of scope.
+
+## Roadmap
+
+- [ ] Build a read-only scanner for Windows user temp files
+- [ ] Add previews, exclusions and a dry run
+- [ ] Test Recycle Bin handling and local history with isolated fixtures
+- [ ] Add browser and developer cleanup rules
+- [ ] Map disk usage, duplicate files and local AI models
+- [ ] Publish a tested Windows installer and user guide
+
+## License
+
+The license for the planned desktop application has yet to be selected.
+
+## Brand assets
+
+The [banner](docs/assets/hcleaner-banner.svg), [square mark](docs/assets/hcleaner-mark.svg) and [badges](docs/assets/hcleaner-badges.svg) live in [docs/assets](docs/assets).
+
+---
+
+<p align="center">
+  <img src="docs/assets/hcleaner-mark.svg" alt="HCleaner" width="96" /><br />
+  <strong>HCleaner</strong><br />
+  See what takes up space. Choose what goes.
+</p>
