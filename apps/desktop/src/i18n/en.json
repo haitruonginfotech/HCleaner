@@ -150,17 +150,51 @@
     "title": "Driver Updater",
     "subtitle": "Find driver updates from official sources. HCleaner never downloads or installs drivers.",
     "policy": "Drivers from random tools can break Windows. Use Windows Update or your PC maker's site, and create a restore point first if you can.",
-    "optional": {
-      "title": "Optional driver updates",
-      "desc": "Drivers that Windows Update offers but does not install by itself."
+    "scanNow": "Scan now",
+    "scanning": "Scanning…",
+    "rescan": "Scan again",
+    "scanningHint": "Asking Windows Update for driver updates. This can take a minute.",
+    "easyTitle": "Easy",
+    "easyBody": "See every driver on this PC and the updates Windows Update offers, in one list.",
+    "safeTitle": "Safe",
+    "safeBody": "HCleaner never downloads or installs drivers. Updates come from Windows Update, and you can roll back in Device Manager.",
+    "tab": {
+      "outdated": "Outdated drivers",
+      "current": "Up-to-date drivers",
+      "ignored": "Ignored"
     },
-    "windowsUpdate": {
-      "title": "Windows Update",
-      "desc": "Check for the latest Windows and driver updates."
+    "headOutdated": "{{count}} driver(s) can be updated",
+    "headCurrent": "These drivers have no newer version",
+    "headIgnored": "Ignored drivers",
+    "subOutdated": "Windows Update offers newer versions. Install them from Windows Update (optional updates).",
+    "subCurrent": "Windows Update offers nothing newer for these. You can roll back in Device Manager if needed.",
+    "subIgnored": "Hidden from the other lists. Nothing on the PC is changed.",
+    "empty": {
+      "outdated": "Windows Update offers no driver updates right now.",
+      "current": "No drivers found.",
+      "ignored": "You have not ignored any driver."
     },
-    "deviceManager": {
-      "title": "Device Manager",
-      "desc": "See each device and its driver, and roll a driver back if a new one causes trouble."
+    "openUpdate": "Open Windows Update",
+    "installedVersion": "Installed",
+    "newVersion": "New",
+    "more": "More",
+    "ignore": "Ignore",
+    "unignore": "Stop ignoring",
+    "rollback": "Roll back in Device Manager…",
+    "checkFailed": "Windows Update could not be reached, so the list of updates may be incomplete. Check your connection and scan again.",
+    "cat": {
+      "audio": "Audio",
+      "bluetooth": "Bluetooth",
+      "network": "Connectivity",
+      "display": "Display",
+      "usb": "USB",
+      "input": "Input devices",
+      "storage": "Storage",
+      "processor": "Processor",
+      "camera": "Camera",
+      "printer": "Printers",
+      "system": "System",
+      "other": "Other"
     }
   },
   "updater": {
@@ -191,7 +225,31 @@
     "confirmBody": "This opens the program's own uninstaller. Follow its steps to finish, or close it to cancel.",
     "confirmNote": "HCleaner only starts the uninstaller. Windows may ask for permission. Reported size: {{size}} bytes.",
     "openUninstaller": "Open uninstaller",
-    "started": "The uninstaller for {{name}} was started. Finish it in its own window, then refresh this list."
+    "started": "The uninstaller for {{name}} was started. Finish it in its own window, then refresh this list.",
+    "tabAll": "All programs",
+    "tabRecent": "Recently uninstalled",
+    "sortUsage": "Usage",
+    "colInstalled": "Installed",
+    "colUsage": "Usage",
+    "colSize": "Size",
+    "estimated": "Estimated from the program folder",
+    "usageUnknown": "No record",
+    "runs": "{{count}} start(s)",
+    "lastUsed": "last {{date}}",
+    "measuring": "Measuring sizes…",
+    "sizeEstimateHint": "Sizes marked with ~ were measured from the program folder because the program did not report one.",
+    "usageHint": "Usage comes from Windows' own record of programs started from Explorer or the Start menu. Programs started in other ways may show no record.",
+    "recentIntro": "Programs whose uninstaller you started from HCleaner. HCleaner keeps no program files: an entry is only a reminder that is forgotten after {{days}} days.",
+    "recentEmpty": "Nothing uninstalled from HCleaner in the last {{days}} days.",
+    "statusFinished": "Removed from the programs list",
+    "statusStill": "Still installed (not finished or cancelled)",
+    "removedOn": "Started {{date}}",
+    "forgottenIn": "Forgotten in {{count}} day(s)",
+    "leftover": "Folder still exists: {{path}} ({{size}})",
+    "noLeftover": "No program folder left behind.",
+    "forget": "Forget",
+    "leftoverNote": "Leftover files are not removed automatically. Review them yourself, or use Custom Clean. HCleaner does not clean the registry.",
+    "cleanNote": "The program's own uninstaller usually leaves some folders in AppData or ProgramData and registry entries. HCleaner reports the program folder only and never edits the registry."
   },
   "health": {
     "title": "Health Check",

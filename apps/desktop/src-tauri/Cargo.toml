@@ -1,6 +1,6 @@
 [package]
 name = "hcleaner-desktop"
-version = "1.0.0"
+version = "1.0.2"
 edition = "2024"
 publish = false
 description = "HCleaner desktop shell (Tauri 2)."

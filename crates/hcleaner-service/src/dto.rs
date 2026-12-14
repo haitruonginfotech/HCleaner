@@ -340,6 +340,78 @@ pub struct InstalledAppDto {
     pub install_date: String,
     pub size_bytes: u64,
     pub scope: String,
+    /// True when `install_date` is the folder's creation date, not a date the program reported.
+    pub install_date_estimated: bool,
+    /// Program folder as a display string (empty when unknown).
+    pub location: String,
+    /// True when the size could be measured later from the program folder (see `measure_app_sizes`).
+    pub size_measurable: bool,
+    /// Starts seen by Windows (UserAssist); `None` when Windows has no record, never a guess.
+    pub run_count: Option<u32>,
+    /// `YYYYMMDD` of the last recorded start.
+    pub last_used: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DriverItemDto {
+    /// Stable backend id; the UI can only ignore or restore ids it was given.
+    pub id: String,
+    pub name: String,
+    pub category: String,
+    pub manufacturer: String,
+    pub installed_version: String,
+    /// `YYYYMMDD` of the installed driver.
+    pub installed_date: String,
+    /// Empty for drivers with no newer version.
+    pub new_version: String,
+    pub new_date: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DriverScanDto {
+    pub outdated: Vec<DriverItemDto>,
+    pub current: Vec<DriverItemDto>,
+    pub ignored: Vec<DriverItemDto>,
+    pub scanned_at: u64,
+    /// False when Windows Update could not be asked (offline, blocked); then `outdated` may be incomplete.
+    pub update_check_ok: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AppIconDto {
+    pub id: String,
+    /// Base64 of a PNG.
+    pub png_base64: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AppSizeDto {
+    pub id: String,
+    pub size_bytes: u64,
+    /// False when measuring stopped early, so the size is a lower bound.
+    pub complete: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UninstalledAppDto {
+    pub id: String,
+    pub name: String,
+    pub version: String,
+    pub publisher: String,
+    /// Unix seconds when the uninstaller was started from HCleaner.
+    pub started_at: u64,
+    /// Unix seconds when this entry is forgotten.
+    pub expires_at: u64,
+    /// `finished` (program no longer listed), `still_installed` (cancelled or unfinished).
+    pub status: String,
+    /// Program folder that still exists after the uninstall (display string), if any.
+    pub leftover_path: String,
+    pub leftover_bytes: u64,
 }
 
 #[derive(Debug, Clone, Serialize)]

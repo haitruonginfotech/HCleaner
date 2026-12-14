@@ -150,17 +150,51 @@
     "title": "Cập nhật Driver",
     "subtitle": "Tìm bản cập nhật driver từ nguồn chính thức. HCleaner không bao giờ tải hay cài driver.",
     "policy": "Driver từ công cụ lạ có thể làm hỏng Windows. Hãy dùng Windows Update hoặc trang của hãng máy, và tạo điểm khôi phục trước nếu có thể.",
-    "optional": {
-      "title": "Cập nhật driver tùy chọn",
-      "desc": "Driver mà Windows Update đề xuất nhưng không tự cài."
+    "scanNow": "Quét ngay",
+    "scanning": "Đang quét…",
+    "rescan": "Quét lại",
+    "scanningHint": "Đang hỏi Windows Update về các bản cập nhật driver. Có thể mất khoảng một phút.",
+    "easyTitle": "Dễ dàng",
+    "easyBody": "Xem mọi driver trên máy và các bản cập nhật Windows Update đề xuất trong một danh sách.",
+    "safeTitle": "An toàn",
+    "safeBody": "HCleaner không bao giờ tải hay cài driver. Bản cập nhật đến từ Windows Update và bạn có thể khôi phục trong Device Manager.",
+    "tab": {
+      "outdated": "Driver lỗi thời",
+      "current": "Driver đã cập nhật",
+      "ignored": "Đã bỏ qua"
     },
-    "windowsUpdate": {
-      "title": "Windows Update",
-      "desc": "Kiểm tra bản cập nhật Windows và driver mới nhất."
+    "headOutdated": "{{count}} driver cần cập nhật",
+    "headCurrent": "Các driver này chưa có bản mới hơn",
+    "headIgnored": "Driver đã bỏ qua",
+    "subOutdated": "Windows Update có phiên bản mới hơn. Hãy cài trong Windows Update (cập nhật tùy chọn).",
+    "subCurrent": "Windows Update không đề xuất bản mới hơn cho các driver này. Có thể khôi phục trong Device Manager nếu cần.",
+    "subIgnored": "Được ẩn khỏi các danh sách khác. Không có gì trên máy bị thay đổi.",
+    "empty": {
+      "outdated": "Hiện Windows Update không đề xuất cập nhật driver nào.",
+      "current": "Không tìm thấy driver nào.",
+      "ignored": "Bạn chưa bỏ qua driver nào."
     },
-    "deviceManager": {
-      "title": "Device Manager",
-      "desc": "Xem từng thiết bị và driver của nó, và quay lại bản cũ nếu driver mới gây lỗi."
+    "openUpdate": "Mở Windows Update",
+    "installedVersion": "Đang cài",
+    "newVersion": "Mới",
+    "more": "Thêm",
+    "ignore": "Bỏ qua",
+    "unignore": "Ngừng bỏ qua",
+    "rollback": "Khôi phục trong Device Manager…",
+    "checkFailed": "Không kết nối được Windows Update nên danh sách cập nhật có thể chưa đầy đủ. Hãy kiểm tra kết nối và quét lại.",
+    "cat": {
+      "audio": "Âm thanh",
+      "bluetooth": "Bluetooth",
+      "network": "Kết nối",
+      "display": "Màn hình",
+      "usb": "USB",
+      "input": "Thiết bị nhập",
+      "storage": "Lưu trữ",
+      "processor": "Bộ xử lý",
+      "camera": "Camera",
+      "printer": "Máy in",
+      "system": "Hệ thống",
+      "other": "Khác"
     }
   },
   "updater": {
@@ -191,7 +225,31 @@
     "confirmBody": "Thao tác này mở trình gỡ cài đặt riêng của chương trình. Làm theo các bước của nó để hoàn tất, hoặc đóng để hủy.",
     "confirmNote": "HCleaner chỉ mở trình gỡ cài đặt. Windows có thể hỏi quyền. Dung lượng báo cáo: {{size}} byte.",
     "openUninstaller": "Mở trình gỡ cài đặt",
-    "started": "Đã mở trình gỡ cài đặt của {{name}}. Hãy hoàn tất trong cửa sổ của nó rồi làm mới danh sách."
+    "started": "Đã mở trình gỡ cài đặt của {{name}}. Hãy hoàn tất trong cửa sổ của nó rồi làm mới danh sách.",
+    "tabAll": "Tất cả ứng dụng",
+    "tabRecent": "Ứng dụng đã gỡ gần đây",
+    "sortUsage": "Tần suất dùng",
+    "colInstalled": "Cài đặt",
+    "colUsage": "Tần suất dùng",
+    "colSize": "Kích thước",
+    "estimated": "Ước tính từ thư mục chương trình",
+    "usageUnknown": "Chưa có dữ liệu",
+    "runs": "{{count}} lần mở",
+    "lastUsed": "gần nhất {{date}}",
+    "measuring": "Đang đo kích thước…",
+    "sizeEstimateHint": "Kích thước có dấu ~ được đo từ thư mục chương trình vì chương trình không tự báo cáo.",
+    "usageHint": "Tần suất dùng lấy từ ghi nhận của Windows về chương trình mở từ Explorer hoặc Start. Chương trình mở bằng cách khác có thể không có dữ liệu.",
+    "recentIntro": "Các chương trình bạn đã mở trình gỡ cài đặt từ HCleaner. HCleaner không giữ tệp của chương trình: mỗi mục chỉ là lời nhắc và sẽ tự quên sau {{days}} ngày.",
+    "recentEmpty": "Không có gì được gỡ từ HCleaner trong {{days}} ngày qua.",
+    "statusFinished": "Đã biến mất khỏi danh sách chương trình",
+    "statusStill": "Vẫn còn cài đặt (chưa xong hoặc đã hủy)",
+    "removedOn": "Bắt đầu gỡ {{date}}",
+    "forgottenIn": "Sẽ quên sau {{count}} ngày",
+    "leftover": "Thư mục vẫn còn: {{path}} ({{size}})",
+    "noLeftover": "Không còn thư mục chương trình.",
+    "forget": "Quên",
+    "leftoverNote": "Tệp còn sót không bị xóa tự động. Hãy tự kiểm tra, hoặc dùng Dọn dẹp tùy chỉnh. HCleaner không dọn registry.",
+    "cleanNote": "Trình gỡ cài đặt của chương trình thường để lại một số thư mục trong AppData hoặc ProgramData và mục registry. HCleaner chỉ báo cáo thư mục chương trình và không bao giờ sửa registry."
   },
   "health": {
     "title": "Health Check",

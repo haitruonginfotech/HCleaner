@@ -5,7 +5,7 @@ Rust + Tauri 2 + React/TypeScript. Local-first, no telemetry, no account.
 
 > This file is named `README.HCleaner.md` because the repository's existing `README.md` (a Shopify theme note) was left untouched. Rename it to `README.md` when you are ready.
 
-## Version 1.0.0
+## Version 1.0.2
 
 - Read-only scan of well-known temporary and cache locations, with live progress and cancel
 - Review, exclude, preview and explicit confirmation

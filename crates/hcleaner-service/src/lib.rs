@@ -2,6 +2,7 @@
 //! exclusions and settings are wired together. The desktop app and the CLI both use it,
 //! so they share exactly the same safety logic.
 
+mod drivers;
 pub mod dto;
 mod dup;
 pub mod health;
@@ -92,6 +93,12 @@ pub struct ServiceOptions {
     pub apps: Option<Box<dyn hcleaner_platform::uninstall::InstalledAppsBackend>>,
     /// Override Windows shortcuts and winget (tests).
     pub tools: Option<Box<dyn hcleaner_platform::tools::ToolsBackend>>,
+    /// Override how program usage (UserAssist) is read (tests).
+    pub usage: Option<Box<dyn hcleaner_platform::usage::UsageBackend>>,
+    /// Override how drivers are read (tests).
+    pub drivers: Option<Box<dyn hcleaner_platform::drivers::DriversBackend>>,
+    /// Override how program icons are read (tests).
+    pub icons: Option<Box<dyn hcleaner_platform::icons::IconBackend>>,
 }
 
 impl ServiceOptions {
@@ -108,6 +115,9 @@ impl ServiceOptions {
             startup: None,
             apps: None,
             tools: None,
+            usage: None,
+            drivers: None,
+            icons: None,
         }
     }
 }
@@ -131,6 +141,9 @@ pub struct AppService {
     startup: Box<dyn hcleaner_platform::startup::StartupBackend>,
     apps: Box<dyn hcleaner_platform::uninstall::InstalledAppsBackend>,
     tools: Box<dyn hcleaner_platform::tools::ToolsBackend>,
+    usage: Box<dyn hcleaner_platform::usage::UsageBackend>,
+    drivers: Box<dyn hcleaner_platform::drivers::DriversBackend>,
+    icons: Box<dyn hcleaner_platform::icons::IconBackend>,
     os: String,
     rules: Vec<Rule>,
     recycler: Box<dyn Recycler>,
@@ -179,6 +192,15 @@ impl AppService {
             tools: opts
                 .tools
                 .unwrap_or_else(|| Box::new(hcleaner_platform::tools::SystemTools)),
+            icons: opts
+                .icons
+                .unwrap_or_else(|| Box::new(hcleaner_platform::icons::SystemIcons)),
+            drivers: opts
+                .drivers
+                .unwrap_or_else(|| Box::new(hcleaner_platform::drivers::SystemDrivers)),
+            usage: opts
+                .usage
+                .unwrap_or_else(|| Box::new(hcleaner_platform::usage::SystemUsage)),
             apps: opts
                 .apps
                 .unwrap_or_else(|| Box::new(hcleaner_platform::uninstall::SystemApps)),

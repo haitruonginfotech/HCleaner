@@ -1436,7 +1436,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-cleaner"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "blake3",
  "hcleaner-core",
@@ -1447,14 +1447,14 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-core"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "hcleaner-database"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "rusqlite",
  "serde",
@@ -1463,7 +1463,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-desktop"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "hcleaner-service",
  "serde",
@@ -1478,9 +1478,10 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-platform"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "serde",
+ "serde_json",
  "sysinfo",
  "windows-sys 0.101.0",
  "winreg 0.52.0",
@@ -1488,7 +1489,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-rules"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "hcleaner-core",
  "hcleaner-platform",
@@ -1500,7 +1501,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-safety"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "hcleaner-core",
  "hcleaner-platform",
@@ -1509,7 +1510,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-scanner"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "blake3",
  "hcleaner-core",
@@ -1521,7 +1522,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-service"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "hcleaner-cleaner",
  "hcleaner-core",

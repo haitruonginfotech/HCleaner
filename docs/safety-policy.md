@@ -41,9 +41,17 @@ The Duplicate Finder reuses the same pipeline (backend item ids, immutable plans
 
 Entries come from `HKCU/HKLM ...\Run` and the user/all-users Startup folders. Only per-user entries can be changed, and only by writing the `StartupApproved` value that Task Manager uses; the original `Run` value or shortcut is never deleted or edited. The UI refers to entries by backend id (`source:name`); the service re-lists before every change and refuses unknown ids and machine entries (`startup_read_only`). HCleaner never requests administrator rights for this.
 
+## Driver Updater
+
+Scanning is read-only and runs only when the user presses Scan. HCleaner runs two fixed PowerShell scripts (no user input is interpolated): one reads `Win32_PnPSignedDriver`, the other searches Windows Update for not-installed driver updates. Both have time limits and are killed on timeout. An offered update is matched to an installed device by hardware id; devices without an offered update are listed as "up to date" only when the update search itself succeeded. HCleaner never downloads, installs, rolls back or removes a driver; those actions are delegated to Windows Update and Device Manager. The only stored state is the list of ignored driver ids (`ignored-drivers.json`).
+
 ## Uninstaller
 
 The list comes from the `Uninstall` registry keys (HKLM, HKLM WOW6432Node, HKCU). Entries without a name or uninstaller, system components and updates are hidden. HCleaner never deletes files or registry keys of a program: after an explicit confirmation it starts the program's own `UninstallString` (never the silent `QuietUninstallString`) and does not wait for it. The UI only sends a backend id; the service re-reads the registry, refuses ids that are not listed, and rejects command lines with control characters or over 2048 characters. Any elevation prompt comes from the uninstaller itself; HCleaner never elevates.
+
+Program icons are taken only from the registry `DisplayIcon` value of a listed program (absolute `.exe`/`.dll`/`.ico` path, no environment variables, no control characters); the UI sends ids, never paths. Extra columns are read-only. Sizes missing from the registry are measured from the program's folder (taken from `InstallLocation`, or from `DisplayIcon` when that is a normal program folder) only when the folder is clearly a program folder, never a drive root, `Program Files` itself, a Windows folder or a profile root; the walk does not follow links and is bounded by entry count and time. Usage is read from the current user's `UserAssist` key (ROT13 value names), summed over executables inside the program folder; no record is shown as "no record", never as zero. Install dates that are missing fall back to the folder's creation date and are marked as estimates.
+
+"Recently uninstalled" is a note HCleaner writes (`uninstalled.json` in its data folder) when it starts an uninstaller: name, version, publisher, program folder and start time. Notes are dropped after 30 days or when the user presses Forget. The tab shows whether the program is still listed and whether its folder still exists. It never moves, deletes or restores anything; leftovers in AppData, ProgramData and the registry are not touched (registry cleaning is out of scope).
 
 ## Advisory tools (Speed Up PC, Optimizer, Software Updater, Driver Updater)
 

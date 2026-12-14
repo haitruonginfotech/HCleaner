@@ -57,6 +57,9 @@ fn options(root: &Path, temp: &Path, bin: &Path, data: &Path) -> ServiceOptions 
         startup: None,
         apps: None,
         tools: None,
+        usage: None,
+        drivers: None,
+        icons: None,
         policy: Some(SafetyPolicy::new(PathCmp::native(), vec![])),
     }
 }
@@ -841,6 +844,8 @@ fn apps_env() -> (Env, std::sync::Arc<MemApps>) {
         install_date: "20260101".into(),
         size_kb: 10,
         uninstall_command: "x.exe".into(),
+        install_location: String::new(),
+        icon: String::new(),
     };
     let mem = std::sync::Arc::new(MemApps {
         apps: vec![mk("k2", "zip tool"), mk("k1", "Alpha")],
@@ -872,6 +877,201 @@ fn only_a_listed_program_can_be_uninstalled() {
         "unknown_item"
     );
     assert_eq!(mem.launched.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn started_uninstalls_are_remembered_and_forgotten() {
+    let (e, _) = apps_env();
+    assert!(e.svc.recently_uninstalled().unwrap().is_empty());
+    e.svc.start_uninstall("machine:k2").unwrap();
+    let r = e.svc.recently_uninstalled().unwrap();
+    assert_eq!(r.len(), 1);
+    assert_eq!(r[0].id, "machine:k2");
+    // The fake backend still lists the program, so the uninstall did not finish.
+    assert_eq!(r[0].status, "still_installed");
+    assert!(r[0].expires_at > r[0].started_at);
+    e.svc.forget_uninstalled("machine:k2").unwrap();
+    assert!(e.svc.recently_uninstalled().unwrap().is_empty());
+}
+
+#[test]
+fn old_uninstall_notes_expire() {
+    let (e, _) = apps_env();
+    let old = r#"[{"id":"machine:x","name":"Old","version":"","publisher":"","location":"","started_at":1000}]"#;
+    let dir = e.data.join("a");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("uninstalled.json"), old).unwrap();
+    assert!(e.svc.recently_uninstalled().unwrap().is_empty());
+}
+
+#[test]
+fn programs_without_a_size_are_measured_from_their_folder() {
+    use hcleaner_platform::uninstall::{AppScope, InstalledApp};
+    let folder = tempfile::tempdir().unwrap();
+    let prog = folder.path().join("a").join("Prog");
+    std::fs::create_dir_all(&prog).unwrap();
+    std::fs::write(prog.join("x.bin"), vec![0u8; 300]).unwrap();
+    let mem = std::sync::Arc::new(MemApps {
+        apps: vec![InstalledApp {
+            scope: AppScope::User,
+            key: "p".into(),
+            name: "Prog".into(),
+            version: String::new(),
+            publisher: String::new(),
+            install_date: String::new(),
+            size_kb: 0,
+            uninstall_command: "x.exe".into(),
+            install_location: prog.to_string_lossy().into_owned(),
+            icon: String::new(),
+        }],
+        launched: Mutex::new(vec![]),
+    });
+    let mut e = env();
+    let mut opts = options(&e.root, &e.temp, &e.bin, &e.data.join("m"));
+    opts.apps = Some(Box::new(SharedApps(mem)));
+    e.svc = AppService::new(opts).unwrap();
+    let list = e.svc.installed_apps().unwrap();
+    assert!(list[0].size_measurable);
+    assert!(list[0].run_count.is_none());
+    let sizes = e.svc.measure_app_sizes().unwrap();
+    assert_eq!(sizes[0].size_bytes, 300);
+    assert!(sizes[0].complete);
+}
+
+struct FakeIcons;
+impl hcleaner_platform::icons::IconBackend for FakeIcons {
+    fn icon_png(&self, path: &str, _: i32) -> Option<Vec<u8>> {
+        path.ends_with("a.exe").then(|| vec![1, 2, 3])
+    }
+}
+
+#[test]
+fn icons_come_only_from_a_listed_programs_own_icon_path() {
+    use hcleaner_platform::uninstall::{AppScope, InstalledApp};
+    let mk = |key: &str, icon: &str| InstalledApp {
+        scope: AppScope::Machine,
+        key: key.into(),
+        name: key.into(),
+        version: String::new(),
+        publisher: String::new(),
+        install_date: String::new(),
+        size_kb: 1,
+        uninstall_command: "x.exe".into(),
+        install_location: String::new(),
+        icon: icon.into(),
+    };
+    let mem = std::sync::Arc::new(MemApps {
+        apps: vec![
+            mk("a", r#""C:\P\a.exe",0"#),
+            mk("b", r"C:\P\b.exe"),
+            mk("c", ""),
+        ],
+        launched: Mutex::new(vec![]),
+    });
+    let mut e = env();
+    let mut opts = options(&e.root, &e.temp, &e.bin, &e.data.join("i"));
+    opts.apps = Some(Box::new(SharedApps(mem)));
+    opts.icons = Some(Box::new(FakeIcons));
+    e.svc = AppService::new(opts).unwrap();
+    let ids: Vec<String> = ["machine:a", "machine:b", "machine:c", "machine:zzz"]
+        .map(String::from)
+        .to_vec();
+    let icons = e.svc.app_icons(&ids).unwrap();
+    assert_eq!(icons.len(), 1);
+    assert_eq!(icons[0].id, "machine:a");
+    assert_eq!(icons[0].png_base64, "AQID");
+}
+
+// ---- drivers --------------------------------------------------------------------------
+
+struct MemDrivers {
+    updates: Option<Vec<hcleaner_platform::drivers::DriverUpdate>>,
+}
+
+impl hcleaner_platform::drivers::DriversBackend for MemDrivers {
+    fn installed(
+        &self,
+    ) -> std::result::Result<Vec<hcleaner_platform::drivers::InstalledDriver>, String> {
+        use hcleaner_platform::drivers::InstalledDriver;
+        let d = |name: &str, class: &str, id: &str| InstalledDriver {
+            name: name.into(),
+            version: "1.0".into(),
+            date: "20250101".into(),
+            manufacturer: "M".into(),
+            class: class.into(),
+            device_id: id.into(),
+        };
+        Ok(vec![
+            d(
+                "Realtek Audio",
+                "MEDIA",
+                r"HDAUDIO\FUNC_01&VEN_10EC&DEV_0295\4&1",
+            ),
+            d("Wi-Fi Card", "NET", r"PCI\VEN_14C3&DEV_7961\4&2"),
+        ])
+    }
+    fn available(
+        &self,
+    ) -> std::result::Result<Vec<hcleaner_platform::drivers::DriverUpdate>, String> {
+        self.updates.clone().ok_or_else(|| "offline".to_string())
+    }
+}
+
+fn drivers_env(updates: Option<Vec<hcleaner_platform::drivers::DriverUpdate>>) -> Env {
+    let mut e = env();
+    let mut opts = options(&e.root, &e.temp, &e.bin, &e.data.join("d"));
+    opts.drivers = Some(Box::new(MemDrivers { updates }));
+    e.svc = AppService::new(opts).unwrap();
+    e
+}
+
+fn wifi_update() -> hcleaner_platform::drivers::DriverUpdate {
+    hcleaner_platform::drivers::DriverUpdate {
+        title: "MediaTek - Net - 26.40.2.589".into(),
+        class: "NET".into(),
+        manufacturer: "MediaTek".into(),
+        model: "Wi-Fi 6".into(),
+        version: "26.40.2.589".into(),
+        date: "20260928".into(),
+        hardware_id: r"PCI\VEN_14C3&DEV_7961".into(),
+    }
+}
+
+#[test]
+fn drivers_with_an_offered_update_are_outdated_and_the_rest_current() {
+    let e = drivers_env(Some(vec![wifi_update()]));
+    let s = e.svc.scan_drivers().unwrap();
+    assert!(s.update_check_ok);
+    assert_eq!(s.outdated.len(), 1);
+    assert_eq!(s.outdated[0].name, "Wi-Fi Card");
+    assert_eq!(s.outdated[0].new_version, "26.40.2.589");
+    assert_eq!(s.outdated[0].category, "network");
+    assert_eq!(s.current.len(), 1);
+    assert_eq!(s.current[0].name, "Realtek Audio");
+}
+
+#[test]
+fn an_unreachable_update_service_does_not_hide_installed_drivers() {
+    let s = drivers_env(None).svc.scan_drivers().unwrap();
+    assert!(!s.update_check_ok);
+    assert!(s.outdated.is_empty());
+    assert_eq!(s.current.len(), 2);
+}
+
+#[test]
+fn ignored_drivers_move_to_their_own_list_and_can_come_back() {
+    let e = drivers_env(Some(vec![wifi_update()]));
+    let id = e.svc.scan_drivers().unwrap().outdated[0].id.clone();
+    e.svc.ignore_driver(&id).unwrap();
+    let s = e.svc.scan_drivers().unwrap();
+    assert!(s.outdated.is_empty());
+    assert_eq!(s.ignored.len(), 1);
+    e.svc.unignore_driver(&id).unwrap();
+    assert_eq!(e.svc.scan_drivers().unwrap().outdated.len(), 1);
+    assert_eq!(
+        e.svc.ignore_driver("../etc").unwrap_err().code,
+        "unknown_item"
+    );
 }
 
 // ---- advisory tools -----------------------------------------------------------------

@@ -43,7 +43,7 @@ describe('dynamic key families', () => {
     expect(need([...keys, 'rules.dup.files', 'consequence.duplicate_file'])).toEqual([]);
   });
   it('covers the shortcut cards', () => {
-    const prefixes = ['optimizer.power', 'optimizer.storage', 'optimizer.startupApps', 'optimizer.background', 'drivers.optional', 'drivers.windowsUpdate', 'drivers.deviceManager'];
+    const prefixes = ['optimizer.power', 'optimizer.storage', 'optimizer.startupApps', 'optimizer.background'];
     expect(need(prefixes.flatMap((p) => [`${p}.title`, `${p}.desc`]))).toEqual([]);
   });
 

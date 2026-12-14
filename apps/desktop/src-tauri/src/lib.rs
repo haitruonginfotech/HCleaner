@@ -137,6 +137,48 @@ async fn installed_apps(svc: Svc<'_>) -> Res<Vec<InstalledAppDto>> {
 }
 
 #[tauri::command]
+async fn app_icons(svc: Svc<'_>, ids: Vec<String>) -> Res<Vec<AppIconDto>> {
+    let svc = svc.inner().clone();
+    blocking(move || svc.app_icons(&ids)).await
+}
+
+#[tauri::command]
+async fn scan_drivers(svc: Svc<'_>) -> Res<DriverScanDto> {
+    let svc = svc.inner().clone();
+    blocking(move || svc.scan_drivers()).await
+}
+
+#[tauri::command]
+async fn ignore_driver(svc: Svc<'_>, id: String) -> Res<()> {
+    let svc = svc.inner().clone();
+    blocking(move || svc.ignore_driver(&id)).await
+}
+
+#[tauri::command]
+async fn unignore_driver(svc: Svc<'_>, id: String) -> Res<()> {
+    let svc = svc.inner().clone();
+    blocking(move || svc.unignore_driver(&id)).await
+}
+
+#[tauri::command]
+async fn measure_app_sizes(svc: Svc<'_>) -> Res<Vec<AppSizeDto>> {
+    let svc = svc.inner().clone();
+    blocking(move || svc.measure_app_sizes()).await
+}
+
+#[tauri::command]
+async fn recently_uninstalled(svc: Svc<'_>) -> Res<Vec<UninstalledAppDto>> {
+    let svc = svc.inner().clone();
+    blocking(move || svc.recently_uninstalled()).await
+}
+
+#[tauri::command]
+async fn forget_uninstalled(svc: Svc<'_>, id: String) -> Res<()> {
+    let svc = svc.inner().clone();
+    blocking(move || svc.forget_uninstalled(&id)).await
+}
+
+#[tauri::command]
 async fn start_uninstall(svc: Svc<'_>, id: String) -> Res<()> {
     let svc = svc.inner().clone();
     blocking(move || svc.start_uninstall(&id)).await
@@ -374,6 +416,13 @@ pub fn run() {
             rules_info,
             installed_apps,
             start_uninstall,
+            measure_app_sizes,
+            app_icons,
+            scan_drivers,
+            ignore_driver,
+            unignore_driver,
+            recently_uninstalled,
+            forget_uninstalled,
             speedup_report,
             open_windows_page,
             software_updates,

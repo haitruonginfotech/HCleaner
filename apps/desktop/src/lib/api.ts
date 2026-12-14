@@ -163,6 +163,48 @@ export interface InstalledApp {
   installDate: string;
   sizeBytes: number;
   scope: string;
+  installDateEstimated: boolean;
+  location: string;
+  sizeMeasurable: boolean;
+  runCount: number | null;
+  lastUsed: string | null;
+}
+export interface AppIcon {
+  id: string;
+  pngBase64: string;
+}
+export interface DriverItem {
+  id: string;
+  name: string;
+  category: string;
+  manufacturer: string;
+  installedVersion: string;
+  installedDate: string;
+  newVersion: string;
+  newDate: string;
+}
+export interface DriverScan {
+  outdated: DriverItem[];
+  current: DriverItem[];
+  ignored: DriverItem[];
+  scannedAt: number;
+  updateCheckOk: boolean;
+}
+export interface AppSize {
+  id: string;
+  sizeBytes: number;
+  complete: boolean;
+}
+export interface UninstalledApp {
+  id: string;
+  name: string;
+  version: string;
+  publisher: string;
+  startedAt: number;
+  expiresAt: number;
+  status: 'finished' | 'still_installed';
+  leftoverPath: string;
+  leftoverBytes: number;
 }
 export interface SpeedUp {
   processes: { name: string; memoryBytes: number; count: number }[];
@@ -304,6 +346,13 @@ export const api = {
   setStartupEnabled: (id: string, enabled: boolean) => invoke<StartupEntry[]>('set_startup_enabled', { id, enabled }),
   installedApps: () => invoke<InstalledApp[]>('installed_apps'),
   startUninstall: (id: string) => invoke<void>('start_uninstall', { id }),
+  appIcons: (ids: string[]) => invoke<AppIcon[]>('app_icons', { ids }),
+  scanDrivers: () => invoke<DriverScan>('scan_drivers'),
+  ignoreDriver: (id: string) => invoke<void>('ignore_driver', { id }),
+  unignoreDriver: (id: string) => invoke<void>('unignore_driver', { id }),
+  measureAppSizes: () => invoke<AppSize[]>('measure_app_sizes'),
+  recentlyUninstalled: () => invoke<UninstalledApp[]>('recently_uninstalled'),
+  forgetUninstalled: (id: string) => invoke<void>('forget_uninstalled', { id }),
   speedupReport: () => invoke<SpeedUp>('speedup_report'),
   openWindowsPage: (code: string) => invoke<void>('open_windows_page', { code }),
   softwareUpdates: () => invoke<AppUpdate[]>('software_updates'),
