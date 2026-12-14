@@ -1,10 +1,12 @@
 import { RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AppAvatar } from '../components/AppAvatar';
 import { Button, Card, ErrorBanner, Modal, PageHeader } from '../components/ui';
 import { api, type AppUpdate } from '../lib/api';
 import { toAppError, type AppError } from '../lib/errors';
 import { useErrorText } from '../lib/useError';
+import { useProgramIcons } from '../lib/useProgramIcons';
 
 export function SoftwareUpdater() {
   const { t } = useTranslation();
@@ -44,6 +46,7 @@ export function SoftwareUpdater() {
     }
   };
 
+  const icons = useProgramIcons((updates ?? []).map((u) => u.name));
   const err = error ? errText(error) : null;
 
   return (
@@ -73,6 +76,7 @@ export function SoftwareUpdater() {
           <ul className="divide-y divide-border">
             {updates.map((u) => (
               <li key={u.id} className="flex items-center gap-3 py-3 text-sm">
+                <AppAvatar name={u.name} icon={icons[u.name]} />
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{u.name}</p>
                   <p className="truncate text-xs text-muted">{u.id}</p>

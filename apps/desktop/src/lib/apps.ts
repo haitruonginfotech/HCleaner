@@ -38,3 +38,17 @@ export function formatYmd(ymd: string, locale = 'en'): string {
 export function daysLeft(expiresAt: number, nowMs = Date.now()): number {
   return Math.max(0, Math.ceil((expiresAt * 1000 - nowMs) / 86_400_000));
 }
+
+const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/** Finds the installed program that a package name (e.g. from winget) most likely refers to. */
+export function matchInstalled(name: string, apps: InstalledApp[]): InstalledApp | undefined {
+  const n = norm(name);
+  if (n.length < 3) return undefined;
+  const exact = apps.find((a) => norm(a.name) === n);
+  if (exact) return exact;
+  return apps.find((a) => {
+    const m = norm(a.name);
+    return m.length >= 4 && (m.startsWith(n + ' ') || n.startsWith(m + ' '));
+  });
+}

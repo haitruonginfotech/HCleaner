@@ -173,7 +173,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-cleaner"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "blake3",
  "hcleaner-core",
@@ -187,7 +187,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-cli"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "hcleaner-service",
  "serde_json",
@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-core"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "serde",
  "serde_json",
@@ -203,7 +203,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-database"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "rusqlite",
  "serde",
@@ -213,7 +213,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-platform"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "serde",
  "serde_json",
@@ -225,7 +225,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-rules"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "hcleaner-core",
  "hcleaner-platform",
@@ -238,7 +238,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-safety"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "hcleaner-core",
  "hcleaner-platform",
@@ -248,7 +248,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-scanner"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "blake3",
  "hcleaner-core",
@@ -261,7 +261,7 @@ dependencies = [
 
 [[package]]
 name = "hcleaner-service"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "hcleaner-cleaner",
  "hcleaner-core",

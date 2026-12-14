@@ -986,6 +986,8 @@ fn icons_come_only_from_a_listed_programs_own_icon_path() {
 
 struct MemDrivers {
     updates: Option<Vec<hcleaner_platform::drivers::DriverUpdate>>,
+    catalog: Vec<hcleaner_platform::drivers::CatalogHit>,
+    catalog_seen: std::sync::Arc<Mutex<Vec<String>>>,
 }
 
 impl hcleaner_platform::drivers::DriversBackend for MemDrivers {
@@ -1008,6 +1010,7 @@ impl hcleaner_platform::drivers::DriversBackend for MemDrivers {
                 r"HDAUDIO\FUNC_01&VEN_10EC&DEV_0295\4&1",
             ),
             d("Wi-Fi Card", "NET", r"PCI\VEN_14C3&DEV_7961\4&2"),
+            d("Virtual thing", "SYSTEM", r"ROOT\VIRT\0000"),
         ])
     }
     fn available(
@@ -1015,12 +1018,26 @@ impl hcleaner_platform::drivers::DriversBackend for MemDrivers {
     ) -> std::result::Result<Vec<hcleaner_platform::drivers::DriverUpdate>, String> {
         self.updates.clone().ok_or_else(|| "offline".to_string())
     }
+    fn catalog(
+        &self,
+        ids: &[String],
+    ) -> std::result::Result<Vec<hcleaner_platform::drivers::CatalogHit>, String> {
+        self.catalog_seen
+            .lock()
+            .unwrap()
+            .extend(ids.iter().cloned());
+        Ok(self.catalog.clone())
+    }
 }
 
 fn drivers_env(updates: Option<Vec<hcleaner_platform::drivers::DriverUpdate>>) -> Env {
     let mut e = env();
     let mut opts = options(&e.root, &e.temp, &e.bin, &e.data.join("d"));
-    opts.drivers = Some(Box::new(MemDrivers { updates }));
+    opts.drivers = Some(Box::new(MemDrivers {
+        updates,
+        catalog: vec![],
+        catalog_seen: Default::default(),
+    }));
     e.svc = AppService::new(opts).unwrap();
     e
 }
@@ -1072,6 +1089,36 @@ fn ignored_drivers_move_to_their_own_list_and_can_come_back() {
         e.svc.ignore_driver("../etc").unwrap_err().code,
         "unknown_item"
     );
+}
+
+#[test]
+fn a_newer_catalog_driver_makes_a_device_outdated_and_virtual_devices_are_hidden() {
+    use hcleaner_platform::drivers::CatalogHit;
+    let hit = |id: &str, version: &str| CatalogHit {
+        hardware_id: id.into(),
+        title: "t".into(),
+        version: version.into(),
+        date: "20260101".into(),
+    };
+    let seen: std::sync::Arc<Mutex<Vec<String>>> = Default::default();
+    let mut e = env();
+    let mut opts = options(&e.root, &e.temp, &e.bin, &e.data.join("c"));
+    opts.drivers = Some(Box::new(MemDrivers {
+        updates: Some(vec![]),
+        catalog: vec![
+            hit(r"HDAUDIO\FUNC_01&VEN_10EC&DEV_0295", "2.0"),
+            hit(r"PCI\VEN_14C3&DEV_7961", "0.9"),
+        ],
+        catalog_seen: seen.clone(),
+    }));
+    e.svc = AppService::new(opts).unwrap();
+    let s = e.svc.scan_drivers().unwrap();
+    assert_eq!(s.outdated.len(), 1);
+    assert_eq!(s.outdated[0].name, "Realtek Audio");
+    assert_eq!(s.outdated[0].new_version, "2.0");
+    // The older catalog entry does not count; the virtual device is not listed at all.
+    assert_eq!(s.current.len(), 1);
+    assert!(seen.lock().unwrap().iter().all(|i| !i.starts_with("ROOT")));
 }
 
 // ---- advisory tools -----------------------------------------------------------------

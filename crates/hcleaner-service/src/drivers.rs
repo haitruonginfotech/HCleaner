@@ -5,9 +5,13 @@
 
 use crate::dto::{DriverItemDto, DriverScanDto};
 use crate::{AppService, Result, ServiceError};
-use hcleaner_platform::drivers::{DriverUpdate, InstalledDriver, category, update_matches};
+use hcleaner_platform::drivers::{
+    CatalogHit, DriverUpdate, InstalledDriver, catalog_hardware_id, category, update_matches,
+    version_newer,
+};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+const MAX_CATALOG_IDS: usize = 40;
 const IGNORE_FILE: &str = "ignored-drivers.json";
 
 /// FNV-1a, so ids stay the same between runs (needed for the ignore list).
@@ -47,14 +51,18 @@ impl AppService {
     /// Reads installed drivers and asks Windows Update which driver updates exist. Slow (it
     /// talks to Windows Update): the UI runs it only when the user presses Scan.
     pub fn scan_drivers(&self) -> Result<DriverScanDto> {
-        let installed = self
+        let installed: Vec<InstalledDriver> = self
             .drivers
             .installed()
-            .map_err(|m| ServiceError::new("io", m))?;
+            .map_err(|m| ServiceError::new("io", m))?
+            .into_iter()
+            .filter(|d| !is_virtual(d))
+            .collect();
         let (updates, ok) = match self.drivers.available() {
             Ok(u) => (u, true),
             Err(_) => (Vec::new(), false),
         };
+        let catalog = self.catalog_for(&installed);
         let mut used = vec![false; updates.len()];
         let mut outdated: Vec<DriverItemDto> = Vec::new();
         let mut current: Vec<DriverItemDto> = Vec::new();
@@ -65,7 +73,21 @@ impl AppService {
             if let Some(i) = hit {
                 used[i] = true;
             }
-            let item = installed_item(d, hit.map(|i| &updates[i]));
+            let mut item = installed_item(d, hit.map(|i| &updates[i]));
+            if hit.is_none() {
+                // Not offered by Windows Update: use a newer driver from the Microsoft catalog.
+                let newer = catalog
+                    .iter()
+                    .filter(|c| update_matches(&d.device_id, &c.hardware_id))
+                    .filter(|c| version_newer(&c.version, &d.version) && c.date >= d.date)
+                    .max_by(|a, b| a.date.cmp(&b.date));
+                if let Some(c) = newer {
+                    item.new_version = c.version.clone();
+                    item.new_date = c.date.clone();
+                    outdated.push(item);
+                    continue;
+                }
+            }
             if hit.is_some() {
                 outdated.push(item)
             } else {
@@ -112,6 +134,28 @@ impl AppService {
         })
     }
 
+    /// Searches the Microsoft Update Catalog for the device kinds where a newer vendor driver is
+    /// likely; failures simply mean no extra results.
+    fn catalog_for(&self, installed: &[InstalledDriver]) -> Vec<CatalogHit> {
+        let mut ids: Vec<String> = installed
+            .iter()
+            .filter(|d| {
+                matches!(
+                    category(&d.class),
+                    "display" | "audio" | "network" | "bluetooth" | "camera" | "usb"
+                )
+            })
+            .filter_map(|d| catalog_hardware_id(&d.device_id))
+            .collect();
+        ids.sort();
+        ids.dedup();
+        ids.truncate(MAX_CATALOG_IDS);
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        self.drivers.catalog(&ids).unwrap_or_default()
+    }
+
     /// Hides a driver from the lists (stored only as an id). Nothing on the PC changes.
     pub fn ignore_driver(&self, id: &str) -> Result<()> {
         if !valid_id(id) {
@@ -142,4 +186,16 @@ fn installed_item(d: &InstalledDriver, u: Option<&DriverUpdate>) -> DriverItemDt
         new_version: u.map(|u| u.version.clone()).unwrap_or_default(),
         new_date: u.map(|u| u.date.clone()).unwrap_or_default(),
     }
+}
+
+/// Software-only and virtual devices are not drivers a user updates; hide them.
+fn is_virtual(d: &InstalledDriver) -> bool {
+    let id = d.device_id.to_uppercase();
+    id.starts_with("SWD\\")
+        || id.starts_with("ROOT\\")
+        || id.starts_with("UMB\\")
+        || matches!(
+            d.class.as_str(),
+            "VOLUME" | "VOLUMESNAPSHOT" | "SOFTWARECOMPONENT" | "SOFTWAREDEVICE"
+        )
 }

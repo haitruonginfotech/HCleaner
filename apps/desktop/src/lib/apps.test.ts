@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { InstalledApp } from './api';
-import { applySizes, daysLeft, filterApps, formatYmd, sortApps } from './apps';
+import { applySizes, daysLeft, filterApps, formatYmd, matchInstalled, sortApps } from './apps';
 
 const app = (name: string, sizeBytes: number, installDate: string, publisher = ''): InstalledApp => ({
   id: name,
@@ -40,6 +40,14 @@ describe('installed apps helpers', () => {
     ]);
     expect(out.find((a) => a.name === 'Beta')?.sizeBytes).toBe(77);
     expect(out.find((a) => a.name === 'Zip')?.sizeBytes).toBe(10);
+  });
+  it('matches package names to installed programs', () => {
+    const apps = [app('Git', 1, ''), app('Mozilla Firefox (x64 en-US)', 1, ''), app('7-Zip 23.01 (x64)', 1, '')];
+    expect(matchInstalled('git', apps)?.name).toBe('Git');
+    expect(matchInstalled('Mozilla Firefox', apps)?.name).toBe('Mozilla Firefox (x64 en-US)');
+    expect(matchInstalled('7-Zip', apps)?.name).toBe('7-Zip 23.01 (x64)');
+    expect(matchInstalled('Zip', apps)).toBeUndefined();
+    expect(matchInstalled('xx', apps)).toBeUndefined();
   });
   it('formats install dates and counts remaining days', () => {
     expect(formatYmd('20260131', 'en')).toContain('2026');

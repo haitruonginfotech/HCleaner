@@ -43,7 +43,7 @@ Entries come from `HKCU/HKLM ...\Run` and the user/all-users Startup folders. On
 
 ## Driver Updater
 
-Scanning is read-only and runs only when the user presses Scan. HCleaner runs two fixed PowerShell scripts (no user input is interpolated): one reads `Win32_PnPSignedDriver`, the other searches Windows Update for not-installed driver updates. Both have time limits and are killed on timeout. An offered update is matched to an installed device by hardware id; devices without an offered update are listed as "up to date" only when the update search itself succeeded. HCleaner never downloads, installs, rolls back or removes a driver; those actions are delegated to Windows Update and Device Manager. The only stored state is the list of ignored driver ids (`ignored-drivers.json`).
+Scanning is read-only and runs only when the user presses Scan. HCleaner runs two fixed PowerShell scripts (no user input is interpolated): one reads `Win32_PnPSignedDriver`, the other searches Windows Update for not-installed driver updates. Both have time limits and are killed on timeout. An offered update is matched to an installed device by hardware id; devices without an offered update are listed as "up to date" only when the update search itself succeeded. The scan additionally searches the public Microsoft Update Catalog (read-only HTTPS GET) for hardware ids derived from device ids; the ids are passed in an environment variable, checked against a strict pattern and URL-encoded, and only the result rows are parsed. HCleaner never downloads, installs, rolls back or removes a driver; those actions are delegated to Windows Update and Device Manager. The only stored state is the list of ignored driver ids (`ignored-drivers.json`).
 
 ## Uninstaller
 

@@ -16,7 +16,7 @@ members = [
 exclude = ["apps/desktop/src-tauri"]
 
 [workspace.package]
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 publish = false
 # No license key on purpose: the license has not been selected yet.
