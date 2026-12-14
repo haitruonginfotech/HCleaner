@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="28" viewBox="0 0 470 28" role="img"><title>Planning · Windows 11 · Rust + Tauri · Local first</title>
+<g transform="translate(0 1)"><rect width="114" height="26" rx="5" fill="#854d0e"/><text x="57" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="white">Planning</text></g>
+<g transform="translate(118 1)"><rect width="114" height="26" rx="5" fill="#1857ba"/><text x="57" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="white">Windows 11</text></g>
+<g transform="translate(236 1)"><rect width="114" height="26" rx="5" fill="#923e23"/><text x="57" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="white">Rust + Tauri</text></g>
+<g transform="translate(354 1)"><rect width="114" height="26" rx="5" fill="#086666"/><text x="57" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="white">Local first</text></g>
+</svg>
